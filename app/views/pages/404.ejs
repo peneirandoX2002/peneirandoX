@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <% var title = "Página não encontrada - PeneirandoX"; %>
+    <%- include("../partials/head", { title: title }) %>
+</head>
+<body>
+    <%- include("../partials/header") %>
+
+    <main class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-title">404</h1>
+                <p class="hero-subtitle">A página <code><%= url %></code> não foi encontrada.</p>
+                <a href="/" class="btn btn-primary">Voltar ao início</a>
+            </div>
+        </div>
+    </main>
+
+    <%- include("../partials/footer") %>
+</body>
+</html>

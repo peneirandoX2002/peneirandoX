@@ -1,33 +1,35 @@
 const express = require("express");
+const path = require("path");
 const app = express();
 const porta = 3000;
 
-//indicação de pasta de aruivos estáticos - css, js, img 
-app.use(express.static("./app/public"));
+// Arquivos estáticos (css, js, imagens) - servidos a partir da raiz "/"
+// Ex.: /css/style.css  ->  app/public/css/style.css
+app.use(express.static(path.join(__dirname, "app", "public")));
 
-//configuar o ejs como mecanismo de renderização
-app.set("view engine","ejs");
-//configurar a pasta das views - html->ejs
-app.set("views","./app/views");
+// EJS como mecanismo de renderização
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "app", "views"));
 
-
-//SEMPRE ANTES DA REQUISIÇÃO DAS ROTAS
-//consfiguar o envio de dados e analise de dados na requisição
-//configurar o payload para formato JSON (API)
+// Parsers de payload - SEMPRE antes das rotas
 app.use(express.json());
-//consfiguar o payload para formato URLencoded - (form html -> array, objeto, json)
-app.use(express.urlencoded({extended:true}));
+app.use(express.urlencoded({ extended: true }));
 
-
-//requisitar arquivos de rotas
+// Rotas
 const rota = require("./app/routes/router");
-// indicar o local de uso das rotas
 app.use("/", rota);
-// ("/") indica a raiz do site 
-// http://localhost:3000
 
-//iniciar o servidor
-app.listen(porta, ()=>{
-    console.log(`Servidor on-line \nhttp://localhost:${porta}`)
-})
+// 404
+app.use((req, res) => {
+    res.status(404).render("pages/404", { url: req.originalUrl });
+});
 
+// Handler de erro
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).send("Erro interno do servidor");
+});
+
+app.listen(porta, () => {
+    console.log(`Servidor on-line \nhttp://localhost:${porta}`);
+});

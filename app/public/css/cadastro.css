@@ -1,0 +1,22 @@
+.cadastro-card{
+    max-width:500px;
+    padding:45px;
+}
+
+.cadastro-card h1{
+    margin-bottom:25px;
+}
+
+.cadastro-card form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.cadastro-card .btn{
+    margin-top:15px;
+}
+
+.cadastro-card .register{
+    margin-top:25px;
+}

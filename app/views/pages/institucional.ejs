@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <%- include("../partials/head") %>
+</head>
+<body>
+    <%- include("../partials/header") %>
+
+    <main class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-title"><%= pageTitle.toUpperCase() %></h1>
+                <p class="hero-subtitle"><%= texto %></p>
+            </div>
+        </div>
+    </main>
+
+    <%- include("../partials/footer") %>
+</body>
+</html>

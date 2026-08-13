@@ -1,11 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <%- include("../partials/head") %>
 </head>
 <body>
-    
+    <%- include("../partials/header") %>
+
+    <main class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-title">REVELE SEU TALENTO</h1>
+                <p class="hero-subtitle">UM LUGAR PARA ENCONTRAR AS SELETIVAS IDEAIS PARA VOCÊ</p>
+            </div>
+            <div class="hero-right">
+                <p class="hero-cta-text">FAÇA LOGIN OU CADASTRO PARA ACESSAR MAIS FUNCIONALIDADES</p>
+                <div class="hero-buttons">
+                    <a href="/login" class="btn btn-primary">Login</a>
+                    <a href="/cadastro" class="btn btn-primary">Cadastro</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include("../partials/footer") %>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('moreBtn');
+            var menu = document.getElementById('moreMenu');
+            if (btn && menu) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var open = menu.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+                document.addEventListener('click', function (e) {
+                    if (!menu.contains(e.target) && e.target !== btn) {
+                        menu.classList.remove('open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+            var mobileBtn = document.getElementById("mobileMenuBtn");
+            var nav = document.getElementById("nav");
+            if (mobileBtn && nav) {
+                mobileBtn.addEventListener("click", function () {
+                    nav.classList.toggle("active");
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
